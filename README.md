@@ -41,13 +41,15 @@ Unlike the GHCA site, nothing needs copying by hand: the `ddp-*` design system C
 2. Elementor, Site Settings, Global Colours: set Primary `#1C768C`, Secondary `#042F46`, Text `#333333`, Accent `#FCB615`, and add custom colours Warm cream `#FFF8E8`, Soft white `#F7FBFD`, Sky mist `#EAF6FB`, Pale sky `#CFE8F5`, Pale sunshine `#FEF1D2`, Brand teal `#269EBB`.
 3. Global Fonts: Primary and Secondary headings Poppins 700; Text Open Sans 400.
 4. If the theme has a transparent header that overlaps the first section, add `define( 'DDL_HEADER_OFFSET', 130 );` (the header height in px) to `wp-config.php`.
-5. Connect the site to Novamira so Claude can build pages with the DDL Website Builder plugin.
+5. Tools, DDL icons, **Import DDL icons**: adds the 92 DDL brand icons to the media library (see Notes).
+6. Connect the site to Novamira so Claude can build pages with the DDL Website Builder plugin.
 
 ## Notes
 
 * **Widgets:** base class `ddl-elementor-widgets/widgets/class-ddl-widget-base.php`. It resolves Elementor global colours on the server.
 * **Content sync:** `includes/class-ddl-content-sync.php` keeps post content in step when Elementor data is changed outside the editor (for example by the Novamira connector). Turn off with `define( 'DDL_CONTENT_SYNC', false );`.
 * **Editor preview:** `includes/class-ddl-global-preview.php` refreshes DDL widgets live in the editor when a global colour is applied or removed.
+* **Icons:** `assets/icons/` holds the 92 DDL brand icons (the GHCA icon set recoloured: navy `#042F46`, deep teal `#1C768C`, Sunshine `#FCB615`, warm cream `#FFF8E8`). `includes/class-ddl-icons.php` adds Tools, DDL icons, which copies them into the media library once, titled `DDL icon: <name>` with post meta `_ddl_icon`. Pick them in any widget icon with Upload SVG. Running it again adds new icons and refreshes changed files in place, without duplicates. The icons keep their own colours, so widget icon colour controls do not change them.
 * **FAQ:** the DDL FAQ widget (`ddl-faq`) has five layouts. The GHCA "FAQ compat" layer, which restyled old GHCA theme accordions, was left out because the DDL site has no such pages.
 * **Placeholders, not facts:** phone and email are blank in `DDL_Tokens` until DDL confirms a public contact channel. Widgets hide phone output while it is blank. Never put a made up number in.
 * **Charity rules:** DDL is not DGR endorsed, so gifts are not tax deductible. `tools/check_widgets.py` fails on wording that says they are, on GHCA leftovers (NDIS Registered, the GHCA phone number) and on unverifiable statistics.

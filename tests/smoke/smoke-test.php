@@ -289,6 +289,41 @@ if ( getenv( 'DDL_SMOKE_SKIP_HTTP' ) ) {
 }
 wp_delete_post( $page_id, true );
 
+// DDL icons: the import puts every bundled icon in the media library once, and Elementor draws an imported icon
+// inline with its own colours (navy outline, Sunshine fill), not as a one colour shape.
+if ( ! class_exists( 'DDL_Icons' ) ) {
+	$failures[] = 'DDL_Icons is not loaded.';
+} else {
+	try {
+		$icon_names = DDL_Icons::names();
+		$first      = DDL_Icons::import();
+		$second     = DDL_Icons::import();
+		if ( count( $icon_names ) < 90 ) {
+			$failures[] = 'DDL icons: only ' . count( $icon_names ) . ' bundled SVG files found.';
+		}
+		if ( $first['failed'] || $first['added'] + $first['updated'] + $first['unchanged'] !== count( $icon_names ) ) {
+			$failures[] = 'DDL icons: first import ' . wp_json_encode( $first );
+		}
+		if ( $second['added'] || $second['updated'] || $second['failed'] || $second['unchanged'] !== count( $icon_names ) ) {
+			$failures[] = 'DDL icons: a second import changed something (it should only skip): ' . wp_json_encode( $second );
+		}
+		$value = DDL_Icons::elementor_value( 'home' );
+		if ( empty( $value['value']['id'] ) || 'svg' !== ( $value['library'] ?? '' ) ) {
+			$failures[] = 'DDL icons: no Elementor value for "home": ' . wp_json_encode( $value );
+		} else {
+			ob_start();
+			\Elementor\Icons_Manager::render_icon( $value, [ 'aria-hidden' => 'true' ] );
+			$svg = ob_get_clean();
+			if ( false === stripos( $svg, '<svg' ) || false === stripos( $svg, '#FCB615' ) || false === stripos( $svg, '#042F46' ) ) {
+				$failures[] = 'DDL icons: Elementor did not draw "home" inline with its DDL colours: ' . substr( wp_strip_all_tags( $svg ), 0, 120 ) . ' (' . strlen( $svg ) . ' bytes)';
+			}
+		}
+		echo 'DDL icons: ' . count( $icon_names ) . ' bundled, first import ' . wp_json_encode( $first ) . "\n";
+	} catch ( Throwable $e ) {
+		$report( 'DDL icons', $e );
+	}
+}
+
 // ---------------------------------------------------------------------------------------------------
 // 5. Report
 // ---------------------------------------------------------------------------------------------------
