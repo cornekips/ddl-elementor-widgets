@@ -31,6 +31,12 @@ if ( ! defined( 'DDL_CONTENT_SYNC' ) || DDL_CONTENT_SYNC ) {
 // Re-renders DDL widgets in the Elementor editor when a global colour is picked (editor only).
 require_once DDL_WIDGETS_PATH . 'includes/class-ddl-global-preview.php';
 
+// The 92 DDL brand icons: Tools → DDL icons copies them into the media library for Elementor's "Upload SVG" icons.
+require_once DDL_WIDGETS_PATH . 'includes/class-ddl-icons.php';
+if ( is_admin() ) {
+	DDL_Icons::init();
+}
+
 // Self updater: shows new GitHub releases on the WordPress Plugins page.
 // Private repo: set DDL_WIDGETS_GITHUB_TOKEN in wp-config.php (read only token).
 // Change DDL_WIDGETS_REPO in wp-config.php if the repository moves.
