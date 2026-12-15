@@ -148,7 +148,7 @@ class DDL_Widget_Mobile_Menu extends DDL_Widget_Base {
 				'title_field' => '{{{ f_label }}}',
 				'default'     => [
 					[ 'f_label' => 'Privacy Policy',  'f_url' => [ 'url' => '/privacy-policy/' ] ],
-					[ 'f_label' => 'Partner With Us', 'f_url' => [ 'url' => '/connect/'        ] ],
+					[ 'f_label' => 'Partner With Us', 'f_url' => [ 'url' => '/partner-with-us/' ] ],
 				],
 			] );
 		$this->end_controls_section();

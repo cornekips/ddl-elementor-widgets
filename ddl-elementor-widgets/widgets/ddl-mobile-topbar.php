@@ -31,7 +31,7 @@ class DDL_Widget_Mobile_Topbar extends DDL_Widget_Base {
 			$this->add_control( 'left_url', [
 				'label'   => 'URL',
 				'type'    => $CM::URL,
-				'default' => [ 'url' => '/referral-form/' ],
+				'default' => [ 'url' => '/find-support/' ],
 			] );
 		$this->end_controls_section();
 
@@ -69,7 +69,7 @@ class DDL_Widget_Mobile_Topbar extends DDL_Widget_Base {
 			$this->add_control( 'right_url', [
 				'label'   => 'URL',
 				'type'    => $CM::URL,
-				'default' => [ 'url' => '/connect/' ],
+				'default' => [ 'url' => '/get-involved/' ],
 			] );
 		$this->end_controls_section();
 
