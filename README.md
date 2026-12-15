@@ -62,7 +62,7 @@ The plugin updates itself from this private repo through the normal WordPress Pl
 1. Create a GitHub fine grained token: resource owner OzConnections, only this repository, Contents read only.
 2. Add it to that site's `wp-config.php`, above the "stop editing" line:
    `define( 'DDL_WIDGETS_GITHUB_TOKEN', 'github_pat_...' );`
-3. If the repository lives somewhere other than `OzConnections/ddl-elementor-widgets`, also add `define( 'DDL_WIDGETS_REPO', 'owner/repo' );`.
+3. If the repository lives somewhere other than `cornekips/ddl-elementor-widgets`, also add `define( 'DDL_WIDGETS_REPO', 'owner/repo' );`.
 
 ### Releasing a new version
 

@@ -35,7 +35,7 @@ require_once DDL_WIDGETS_PATH . 'includes/class-ddl-global-preview.php';
 // Private repo: set DDL_WIDGETS_GITHUB_TOKEN in wp-config.php (read only token).
 // Change DDL_WIDGETS_REPO in wp-config.php if the repository moves.
 if ( ! defined( 'DDL_WIDGETS_REPO' ) ) {
-	define( 'DDL_WIDGETS_REPO', 'OzConnections/ddl-elementor-widgets' );
+	define( 'DDL_WIDGETS_REPO', 'cornekips/ddl-elementor-widgets' );
 }
 if ( is_admin() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require_once DDL_WIDGETS_PATH . 'includes/class-ddl-updater.php';
