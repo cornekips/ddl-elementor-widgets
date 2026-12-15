@@ -3,7 +3,7 @@
  * Plugin Name: DDL Elementor Widgets
  * Plugin URI:  https://diversitydreams.org.au
  * Description: 38 custom Elementor widgets for Diversity Dreams Limited (DDL), a NSW registered charity. Configurable design components built on the ddp-* CSS design system, in the Diversity Dreams brand colours.
- * Version:     1.2.1
+ * Version:     1.2.2
  * Author:      Diversity Dreams Limited
  * Text Domain: ddl-widgets
  * Requires Plugins: elementor
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DDL_WIDGETS_VERSION', '1.2.1' );
+define( 'DDL_WIDGETS_VERSION', '1.2.2' );
 define( 'DDL_WIDGETS_FILE', __FILE__ );
 define( 'DDL_WIDGETS_PATH', plugin_dir_path( __FILE__ ) );
 
