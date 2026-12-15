@@ -1,0 +1,144 @@
+# Builds and publishes a plugin release. Two ways to start it:
+#
+#   1. Button: Actions, Release plugin, Run workflow. Leave the version box
+#      blank to add 1 to the last number (1.1.10 becomes 1.1.11), or type a
+#      version (for example 1.2.0). The workflow bumps both version numbers on
+#      main, commits, tags, builds the zip and publishes the release.
+#   2. Tag: git tag v1.1.11 && git push origin v1.1.11 (version numbers must
+#      already be bumped in the code).
+#
+# Either way, the Elementor smoke test (smoke.yml) must pass first.
+#
+# No third party actions: only git, zip and GitHub's own gh CLI, which are
+# preinstalled on GitHub's ubuntu runners.
+
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Optional. Leave blank to add 1 to the last number, or type a version such as 1.2.0'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write   # needed to commit the bump, create the tag and the release
+
+# Releases queue one after another and are never cancelled half way.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  # The release below only starts when the Elementor smoke test passes on the latest Elementor and on the
+  # version the live site runs. If it fails, nothing is bumped, tagged or published.
+  smoke:
+    name: Elementor smoke test
+    uses: ./.github/workflows/smoke.yml
+    with:
+      ref: ${{ github.ref_name }}
+
+  release:
+    name: Build and publish release
+    needs: smoke
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PLUGIN_DIR: ddl-elementor-widgets
+      PLUGIN_FILE: ddl-elementor-widgets/ddl-elementor-widgets.php
+    steps:
+      - name: Work out the tag
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            VERSION="$INPUT_VERSION"
+            if [ -n "$VERSION" ] && ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+              echo "::error::Version must look like 1.1.11 (digits and dots only, no v), or be left blank. Got: $VERSION"
+              exit 1
+            fi
+            if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+              echo "::error::Run this workflow from the main branch."
+              exit 1
+            fi
+            # Blank means: work it out from the current version in the next step.
+            if [ -n "$VERSION" ]; then echo "TAG=v$VERSION" >> "$GITHUB_ENV"; else echo "TAG=" >> "$GITHUB_ENV"; fi
+          else
+            echo "TAG=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+          fi
+
+      - name: Get the code (and bump the version when started by the button)
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            gh repo clone "$GITHUB_REPOSITORY" src -- --branch main
+            gh auth setup-git
+            cd src
+            CURRENT=$(grep -m1 -E '^[[:space:]]*\*[[:space:]]*Version:' "$PLUGIN_FILE" | awk '{print $NF}')
+            if [ -z "$TAG" ]; then
+              TAG="v${CURRENT%.*}.$(( ${CURRENT##*.} + 1 ))"
+              echo "No version typed, so adding 1 to $CURRENT gives $TAG"
+              echo "TAG=$TAG" >> "$GITHUB_ENV"
+            fi
+            if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+              echo "::error::Tag $TAG already exists. Pick a new version."
+              exit 1
+            fi
+            NEW="${TAG#v}"
+            if [ "$(printf '%s\n%s\n' "$CURRENT" "$NEW" | sort -V | tail -1)" != "$NEW" ] || [ "$CURRENT" = "$NEW" ]; then
+              echo "::error::New version $NEW must be higher than the current version $CURRENT."
+              exit 1
+            fi
+            sed -i -E "s/^([[:space:]]*\*[[:space:]]*Version:[[:space:]]*)[0-9.]+/\1$NEW/" "$PLUGIN_FILE"
+            sed -i -E "s/(DDL_WIDGETS_VERSION',[[:space:]]*')[0-9.]+(')/\1$NEW\2/" "$PLUGIN_FILE"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$PLUGIN_FILE"
+            git commit -m "Release $NEW: bump plugin version"
+            git push origin main
+            git tag "$TAG"
+            git push origin "$TAG"
+          else
+            gh repo clone "$GITHUB_REPOSITORY" src -- --depth 1 --branch "$TAG"
+          fi
+
+      - name: Check tag matches both plugin version numbers
+        working-directory: src
+        run: |
+          TAG_VERSION="${TAG#v}"
+          HEADER_VERSION=$(grep -m1 -E '^[[:space:]]*\*[[:space:]]*Version:' "$PLUGIN_FILE" | awk '{print $NF}')
+          CONST_VERSION=$(grep -m1 "DDL_WIDGETS_VERSION'," "$PLUGIN_FILE" | sed -E "s/.*'([0-9.]+)'.*/\1/")
+          echo "Tag: $TAG_VERSION  Header: $HEADER_VERSION  Constant: $CONST_VERSION"
+          if [ "$TAG_VERSION" != "$HEADER_VERSION" ] || [ "$TAG_VERSION" != "$CONST_VERSION" ]; then
+            echo "::error::Tag $TAG does not match the Version header ($HEADER_VERSION) and DDL_WIDGETS_VERSION ($CONST_VERSION). Update both, commit, and tag again."
+            exit 1
+          fi
+
+      - name: Check PHP syntax
+        working-directory: src
+        run: find "$PLUGIN_DIR" -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Check widgets against the brand rules and write the manifest
+        working-directory: src
+        run: |
+          mkdir -p ../build
+          python3 tools/check_widgets.py
+          python3 tools/check_widgets.py --manifest ../build/widgets-manifest.json
+
+      - name: Build the plugin zip (plugin folder only)
+        working-directory: src
+        run: |
+          mkdir -p ../build
+          zip -rq ../build/ddl-elementor-widgets.zip "$PLUGIN_DIR" -x '*.DS_Store' '*/.git*'
+          unzip -l ../build/ddl-elementor-widgets.zip | tail -1
+
+      - name: Publish the GitHub release
+        run: |
+          gh release create "$TAG" build/ddl-elementor-widgets.zip build/widgets-manifest.json \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "DDL Elementor Widgets $TAG" \
+            --generate-notes

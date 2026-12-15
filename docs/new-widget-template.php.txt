@@ -1,0 +1,79 @@
+<?php
+/**
+ * TEMPLATE for a new DDL widget. Copy to ddl-elementor-widgets/widgets/ddl-<name>.php,
+ * rename the class, then register it in the $map in ddl-elementor-widgets.php.
+ * Read docs/CONTRIBUTING-new-widget.md first. Delete this comment block in the copy.
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+class DDL_Widget_Example_Name extends DDL_Widget_Base {
+
+	public function get_name()  { return 'ddl-example-name'; }
+	public function get_title() { return __( 'DDL Example Name', 'ddl-widgets' ); }
+	public function get_icon()  { return 'eicon-info-box'; }
+
+	protected function register_controls() {
+		$CM = \Elementor\Controls_Manager::class;
+
+		// CONTENT. Every text default is empty. The example text is a grey hint only.
+		$this->start_controls_section( 'sec_content', [ 'label' => 'Content' ] );
+			$this->ddl_text_control( 'heading', 'Heading', 'Section heading' );
+			$this->ddl_text_control( 'intro', 'Intro', 'One or two sentences', true );
+
+			$rep = new \Elementor\Repeater();
+			$rep->add_control( 'title', [ 'label' => 'Title', 'type' => $CM::TEXT, 'default' => '' ] );
+			$rep->add_control( 'desc',  [ 'label' => 'Description', 'type' => $CM::TEXTAREA, 'default' => '' ] );
+			$rep->add_control( 'link',  [ 'label' => 'Link', 'type' => $CM::URL ] );
+
+			$this->add_control( 'items', [
+				'label'       => 'Items',
+				'type'        => $CM::REPEATER,
+				'fields'      => $rep->get_controls(),
+				'default'     => [],          // never placeholder items
+				'title_field' => '{{{ title }}}',
+			] );
+			$this->ddl_columns_controls( '3', '2', '1' );
+		$this->end_controls_section();
+
+		// STYLE. Brand colours only, chosen by role from DDL_Tokens.
+		$this->start_controls_section( 'style_sec', [ 'label' => 'Style', 'tab' => $CM::TAB_STYLE ] );
+			$this->ddl_colour_control( 'section_bg',     'Section Background', 'cream' );
+			$this->ddl_colour_control( 'heading_color',  'Heading Colour',     'secondary' );
+			$this->ddl_colour_control( 'card_bg',        'Card Background',    'pure_white' );
+			$this->ddl_colour_control( 'accent_color',   'Accent Colour',      'primary' );
+		$this->end_controls_section();
+	}
+
+	protected function render() {
+		$s  = $this->get_settings_for_display();
+		$id = $this->get_id();
+
+		// Heading size and font come from the brand tokens (1.8rem, 700, 'Poppins').
+		$this->ddl_heading_style( '.ddl-example h2', $s['heading_color'] ?: '' );
+		$this->ddl_style( [
+			'.ddl-example'      => [ 'background' => $s['section_bg'] ?: '' ],
+			'.ddl-example-card' => [ 'background' => $s['card_bg'] ?: '', 'border-radius' => DDL_Tokens::CARD_RADIUS . 'px', 'box-shadow' => DDL_Tokens::CARD_SHADOW ],
+		] );
+		$this->ddl_grid_style( '.ddl-example-grid', $s['columns'] ?: 3, $s['cols_tablet'] ?: 2, $s['cols_mobile'] ?: 1 );
+		?>
+		<div class="ddl-example">
+			<?php if ( $s['heading'] ) : ?>
+				<h2><?php echo wp_kses_post( $s['heading'] ); ?></h2>
+			<?php endif; ?>
+			<?php if ( $s['intro'] ) : ?>
+				<p><?php echo wp_kses_post( $s['intro'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( ! empty( $s['items'] ) ) : ?>
+				<div class="ddl-example-grid" style="display:grid;gap:24px;">
+					<?php foreach ( $s['items'] as $item ) : ?>
+						<div class="ddl-example-card" style="padding:24px;">
+							<?php if ( ! empty( $item['title'] ) ) : ?><h3><?php echo esc_html( $item['title'] ); ?></h3><?php endif; ?>
+							<?php if ( ! empty( $item['desc'] ) ) : ?><p><?php echo esc_html( $item['desc'] ); ?></p><?php endif; ?>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+}

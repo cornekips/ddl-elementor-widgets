@@ -1,0 +1,45 @@
+# Runs on every pull request and every push to main: PHP syntax plus the DDL brand rules for widgets.
+# No third party actions: only git, php, python3 and GitHub's own gh CLI on the ubuntu runner.
+
+name: Check widgets
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# Only the latest commit on a branch matters for checks, so cancel older runs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check PHP and brand rules
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # Branch names are untrusted text: pass them as data, never inside the shell command.
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - name: Get the code
+        run: gh repo clone "$GITHUB_REPOSITORY" src -- --depth 1 --branch "$BRANCH"
+
+      - name: Check PHP syntax
+        working-directory: src
+        run: find ddl-elementor-widgets -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Check widgets against the brand rules
+        working-directory: src
+        run: python3 tools/check_widgets.py
+
+      - name: Check the bundled stylesheet only uses DDL colours
+        working-directory: src
+        run: |
+          if grep -n -i -E '#(169d53|144b38|82e679|effceb|bef0ad|fcf9ea|f6f0d6|0d3326)' ddl-elementor-widgets/assets/ddl-widgets.css; then
+            echo "::error::GHCA colours found in the DDL stylesheet"; exit 1
+          fi
