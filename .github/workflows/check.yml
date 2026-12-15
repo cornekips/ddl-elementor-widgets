@@ -43,3 +43,10 @@ jobs:
           if grep -n -i -E '#(169d53|144b38|82e679|effceb|bef0ad|fcf9ea|f6f0d6|0d3326)' ddl-elementor-widgets/assets/ddl-widgets.css; then
             echo "::error::GHCA colours found in the DDL stylesheet"; exit 1
           fi
+
+      - name: Check no GHCA class, function or text domain names are left
+        working-directory: src
+        run: |
+          if grep -rn -E '\b(ghfaq|ghp-|ghpl|ghf-|gmtb|gmob|gmm-|ghca_|ghca-|GHCA_)' ddl-elementor-widgets; then
+            echo "::error::GHCA names found in the DDL plugin"; exit 1
+          fi

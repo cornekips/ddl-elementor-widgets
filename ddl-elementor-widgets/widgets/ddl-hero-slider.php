@@ -293,8 +293,8 @@ class DDL_Widget_Hero_Slider extends DDL_Widget_Base {
 		$min_h       = max( 200, intval( $s['min_height'] ?: 620 ) );
 		$min_h_mob   = max( 200, intval( $s['min_height_mobile'] ?: 480 ) );
 		$align       = $s['content_align'] === 'center' ? 'center' : 'left';
-		$show_arrows = $s['show_arrows'] !== 'no';
-		$show_dots   = $s['show_dots'] !== 'no';
+		$show_arrows = 'yes' === $s['show_arrows'];
+		$show_dots   = 'yes' === $s['show_dots'];
 
 		$h1_col  = $s['h1_color'] ?: '#ffffff';
 		$sub_col = $s['subtitle_color'] ?: '#FCB615';

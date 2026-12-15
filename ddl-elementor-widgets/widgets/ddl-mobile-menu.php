@@ -244,8 +244,8 @@ class DDL_Widget_Mobile_Menu extends DDL_Widget_Base {
 }
 
 /* ── Base ── */
-#gmob{font-family:"Open Sans",sans-serif;}
-#gmob *{box-sizing:border-box;}
+#dmob{font-family:"Open Sans",sans-serif;}
+#dmob *{box-sizing:border-box;}
 
 /* ── Bar ── */
 #dmob-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:<?php echo $bar_bg; ?>;}
@@ -308,7 +308,7 @@ class DDL_Widget_Mobile_Menu extends DDL_Widget_Base {
 #dmob-footer a{font-size:12px;color:rgba(4,47,70,0.45)!important;text-decoration:none!important;}
 </style>
 
-<div id="gmob">
+<div id="dmob">
 
 <div id="dmob-bar">
   <a href="/" id="dmob-logo"><?php if ( $logo_src ) : ?><img src="<?php echo $logo_src; ?>" alt="Diversity Dreams"><?php endif; ?></a>
@@ -398,7 +398,7 @@ class DDL_Widget_Mobile_Menu extends DDL_Widget_Base {
   <?php endif; ?>
 
 </div><!-- #dmob-drawer -->
-</div><!-- #gmob -->
+</div><!-- #dmob -->
 
 <script>
 (function(){

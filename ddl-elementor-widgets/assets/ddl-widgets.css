@@ -1502,3 +1502,11 @@
 @media (max-width: 640px) {
   .ddl-arc-grid { padding-left: 5px !important; padding-right: 5px !important; }
 }
+
+/* Cards that render as links: do not rely on the theme to reset link styles (the DDL theme may not). */
+a.ddp-svc-card, a.ddp-svc, a.ddp-ncs-card, a.ddp-arc-link, a.ddp-tbl-row { text-decoration: none; }
+a.ddp-svc-card, a.ddp-svc { display: block; color: inherit; }
+a.ddp-svc-card:hover h4, a.ddp-svc:hover h4 { text-decoration: underline; text-underline-offset: 3px; }
+.ddp-svc-card-ic { color: #1C768C; }
+.ddp-ncs-card-title { color: #042F46; font-weight: 600; }
+.ddp-ncs-card-ic, .ddp-ncs-card-ic i, .ddp-ncs-card-arrow { color: #1C768C; }

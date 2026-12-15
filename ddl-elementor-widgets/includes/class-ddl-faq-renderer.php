@@ -62,7 +62,7 @@ final class DDL_FAQ_Renderer {
 		if ( empty( $col['bg'] ) ) {
 			$style .= '--ddfaq-bg:' . self::LAYOUT_BG[ $layout ] . ';';
 		}
-		$classes = 'ghfaq ddfaq--' . $layout . ( ! empty( $a['embedded'] ) ? ' is-embedded' : '' );
+		$classes = 'ddfaq ddfaq--' . $layout . ( ! empty( $a['embedded'] ) ? ' is-embedded' : '' );
 
 		$out  = self::css();
 		$out .= '<section class="' . esc_attr( $classes ) . '" id="ddfaq-' . esc_attr( $id ) . '" style="' . esc_attr( $style ) . '"><div class="ddfaq__inner">';
@@ -194,9 +194,9 @@ final class DDL_FAQ_Renderer {
 	}
 
 	const CSS = <<<'CSS'
-.ghfaq{--ddfaq-h:#042F46;--ddfaq-q:#042F46;--ddfaq-a:#333333;--ddfaq-accent:#1C768C;background:var(--ddfaq-bg,#F7FBFD);font-family:%BF%;color:var(--ddfaq-a);padding:72px 24px;box-sizing:border-box}
-.ghfaq *,.ghfaq *:before,.ghfaq *:after{box-sizing:border-box}
-.ghfaq.is-embedded{background:none;padding:0}
+.ddfaq{--ddfaq-h:#042F46;--ddfaq-q:#042F46;--ddfaq-a:#333333;--ddfaq-accent:#1C768C;background:var(--ddfaq-bg,#F7FBFD);font-family:%BF%;color:var(--ddfaq-a);padding:72px 24px;box-sizing:border-box}
+.ddfaq *,.ddfaq *:before,.ddfaq *:after{box-sizing:border-box}
+.ddfaq.is-embedded{background:none;padding:0}
 .ddfaq__inner{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
 .ddfaq__hd{display:flex;flex-direction:column;gap:12px}
 .ddfaq__hd--c{align-items:center;text-align:center}
@@ -204,17 +204,17 @@ final class DDL_FAQ_Renderer {
 .ddfaq__eyebrow{font-size:13px;font-weight:600;letter-spacing:3px;color:var(--ddfaq-accent);text-transform:uppercase}
 .ddfaq__h{margin:0;font-family:%HF%;font-size:%HS%;font-weight:%HW%;line-height:1.25;color:var(--ddfaq-h)}
 .ddfaq__intro{margin:0;font-size:16px;line-height:1.75;color:var(--ddfaq-a)}
-.ghfaq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px}
-.ghfaq summary::-webkit-details-marker{display:none}
-.ghfaq summary:focus-visible{outline:2px solid var(--ddfaq-accent);outline-offset:3px}
+.ddfaq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.ddfaq summary::-webkit-details-marker{display:none}
+.ddfaq summary:focus-visible{outline:2px solid var(--ddfaq-accent);outline-offset:3px}
 .ddfaq__q{font-family:%HF%;font-size:20px;line-height:1.35;font-weight:normal;color:var(--ddfaq-q)}
 .ddfaq__a{font-size:16px;line-height:1.75;color:var(--ddfaq-a)}
 .ddfaq__a p{margin:0 0 .75em}.ddfaq__a p:last-child{margin-bottom:0}
 .ddfaq__a a{color:var(--ddfaq-accent)}
 .ddfaq__ic{display:flex;align-items:center;justify-content:center;flex:none}
 .ddfaq__plus{display:flex}.ddfaq__minus{display:none}
-.ghfaq details[open] .ddfaq__plus{display:none}.ghfaq details[open] .ddfaq__minus{display:flex}
-.ghfaq .ddp-brw-btn{align-self:flex-start}
+.ddfaq details[open] .ddfaq__plus{display:none}.ddfaq details[open] .ddfaq__minus{display:flex}
+.ddfaq .ddp-brw-btn{align-self:flex-start}
 .ddfaq__bi{display:inline-flex;font-size:1em;line-height:1}
 .ddfaq__bi svg,.ddfaq__bi img{width:1em;height:1em;fill:currentColor}
 /* 1 clean dividers */
@@ -274,9 +274,9 @@ final class DDL_FAQ_Renderer {
 .ddfaq--card-grid .ddfaq__bar .ddp-brw-btn{align-self:auto;flex:none}
 @media(max-width:1024px){.ddfaq--split-contact .ddfaq__inner{gap:36px}.ddfaq--split-contact .ddfaq__side{flex-basis:300px}}
 @media(max-width:767px){
-.ghfaq{padding:48px 16px}.ghfaq.is-embedded{padding:0}
+.ddfaq{padding:48px 16px}.ddfaq.is-embedded{padding:0}
 .ddfaq__inner{gap:28px}
-.ghfaq summary{gap:14px}
+.ddfaq summary{gap:14px}
 .ddfaq__q{font-size:17px}
 .ddfaq--clean-dividers .ddfaq__a{padding:0 4px 22px}
 .ddfaq--mint-cards summary{padding:18px 18px}.ddfaq--mint-cards .ddfaq__a{padding:0 18px 20px}
@@ -287,7 +287,7 @@ final class DDL_FAQ_Renderer {
 .ddfaq--split-contact summary{padding:18px}.ddfaq--split-contact .ddfaq__a{padding:0 18px 20px}
 .ddfaq--card-grid .ddfaq__grid{grid-template-columns:1fr}.ddfaq--card-grid .ddfaq__card{padding:22px}
 .ddfaq--card-grid .ddfaq__bar{flex-direction:column;align-items:flex-start}
-.ghfaq .ddp-brw-btn{width:auto}
+.ddfaq .ddp-brw-btn{width:auto}
 }
 CSS;
 }

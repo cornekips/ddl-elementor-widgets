@@ -115,7 +115,7 @@ class DDL_Widget_Price_List extends DDL_Widget_Base {
 		}
 		self::$assets_printed = true;
 		$hf = DDL_Tokens::HEADING_FONT;
-		$css = '.ghpl{background:var(--ddpl-bg);color:var(--ddpl-text);padding:56px 24px}'
+		$css = '.ddpl{background:var(--ddpl-bg);color:var(--ddpl-text);padding:56px 24px}'
 			. '.ddpl--compact{padding:32px 24px 0}.ddpl--none{padding:0}'
 			. '.ddpl__inner{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:20px}'
 			. '.ddpl__head{display:flex;flex-direction:column;align-items:flex-start;gap:12px}'
@@ -126,11 +126,11 @@ class DDL_Widget_Price_List extends DDL_Widget_Base {
 			// The theme styles every button:not(.btn) with !important (white text, primary background from a variable
 			// that is often undefined, 0 28px padding, 46px line height), so the tab rules repeat the widget class and use !important.
 			// Size and type match the site's small button (.ddp-btn.ddp-btn-sm: 9px 20px, 13px, 700, ITC Avant Garde, 80px radius).
-			. '.ghpl .ddpl__tabs .ddpl__tab{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:9px 20px!important;border-radius:80px!important;border:1.5px solid var(--ddpl-tab-border)!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--ddpl-text)!important;font-family:' . $hf . '!important;font-size:13px!important;font-weight:700!important;line-height:1.4!important;text-transform:none;letter-spacing:.2px;white-space:nowrap;height:auto;width:auto;overflow:visible;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}'
-			. '.ghpl .ddpl__tabs .ddpl__tab:before,.ghpl .ddpl__tabs .ddpl__tab:after{display:none!important}'
-			. '.ghpl .ddpl__tabs .ddpl__tab:hover,.ghpl .ddpl__tabs .ddpl__tab:focus{background-color:transparent!important;color:var(--ddpl-text)!important;border-color:var(--ddpl-tab-active)!important}'
-			. '.ghpl .ddpl__tabs .ddpl__tab:focus-visible{outline:2px solid var(--ddpl-tab-active);outline-offset:2px}'
-			. '.ghpl .ddpl__tabs .ddpl__tab.is-active,.ghpl .ddpl__tabs .ddpl__tab.is-active:hover,.ghpl .ddpl__tabs .ddpl__tab.is-active:focus{background:var(--ddpl-tab-active)!important;background-color:var(--ddpl-tab-active)!important;border-color:var(--ddpl-tab-active)!important;color:#FFFFFF!important}'
+			. '.ddpl .ddpl__tabs .ddpl__tab{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:9px 20px!important;border-radius:80px!important;border:1.5px solid var(--ddpl-tab-border)!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--ddpl-text)!important;font-family:' . $hf . '!important;font-size:13px!important;font-weight:700!important;line-height:1.4!important;text-transform:none;letter-spacing:.2px;white-space:nowrap;height:auto;width:auto;overflow:visible;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}'
+			. '.ddpl .ddpl__tabs .ddpl__tab:before,.ddpl .ddpl__tabs .ddpl__tab:after{display:none!important}'
+			. '.ddpl .ddpl__tabs .ddpl__tab:hover,.ddpl .ddpl__tabs .ddpl__tab:focus{background-color:transparent!important;color:var(--ddpl-text)!important;border-color:var(--ddpl-tab-active)!important}'
+			. '.ddpl .ddpl__tabs .ddpl__tab:focus-visible{outline:2px solid var(--ddpl-tab-active);outline-offset:2px}'
+			. '.ddpl .ddpl__tabs .ddpl__tab.is-active,.ddpl .ddpl__tabs .ddpl__tab.is-active:hover,.ddpl .ddpl__tabs .ddpl__tab.is-active:focus{background:var(--ddpl-tab-active)!important;background-color:var(--ddpl-tab-active)!important;border-color:var(--ddpl-tab-active)!important;color:#FFFFFF!important}'
 			. '.ddpl__panel[hidden]{display:none}'
 			. '.ddpl__ph{margin:8px 0 0;font-family:' . $hf . ';font-size:1.25rem;font-weight:700;line-height:1.3;color:var(--ddpl-h)}'
 			. '.ddpl__hint{margin:2px 0 0;font-size:14px;color:var(--ddpl-text)}'
@@ -148,9 +148,9 @@ class DDL_Widget_Price_List extends DDL_Widget_Base {
 			. '.ddpl__group{margin:20px 0 8px;font-family:' . $hf . ';font-size:1.25rem;font-weight:700;line-height:1.3;color:var(--ddpl-h)}'
 			. '.ddpl__rows>.ddpl__group:first-child{margin-top:0}'
 			. '.ddpl__notes{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.7;color:var(--ddpl-text)}'
-			. '@media(max-width:640px){.ghpl{padding:40px 16px}.ddpl--compact{padding:24px 16px 0}.ddpl--none{padding:0}'
+			. '@media(max-width:640px){.ddpl{padding:40px 16px}.ddpl--compact{padding:24px 16px 0}.ddpl--none{padding:0}'
 			. '.ddpl__row{padding:14px;gap:12px}.ddpl__price{font-size:16px}.ddpl__unit,.ddpl__extra{white-space:normal}}';
-		$js = "(function(){if(window.ghplTabs)return;window.ghplTabs=1;document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('.ddpl__tab'):null;if(!t)return;var r=t.closest('.ghpl');if(!r)return;var i=t.getAttribute('data-ddpl-i');r.querySelectorAll('.ddpl__tab').forEach(function(b){var on=b===t;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});r.querySelectorAll('.ddpl__panel').forEach(function(p){p.hidden=p.getAttribute('data-ddpl-p')!==i;});});document.addEventListener('keydown',function(e){var t=e.target;if(!t.classList||!t.classList.contains('ddpl__tab'))return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var tabs=Array.prototype.slice.call(t.parentNode.querySelectorAll('.ddpl__tab'));var n=tabs.indexOf(t)+(e.key==='ArrowRight'?1:-1);n=(n+tabs.length)%tabs.length;tabs[n].focus();tabs[n].click();e.preventDefault();});})();";
+		$js = "(function(){if(window.ddplTabs)return;window.ddplTabs=1;document.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('.ddpl__tab'):null;if(!t)return;var r=t.closest('.ddpl');if(!r)return;var i=t.getAttribute('data-ddpl-i');r.querySelectorAll('.ddpl__tab').forEach(function(b){var on=b===t;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});r.querySelectorAll('.ddpl__panel').forEach(function(p){p.hidden=p.getAttribute('data-ddpl-p')!==i;});});document.addEventListener('keydown',function(e){var t=e.target;if(!t.classList||!t.classList.contains('ddpl__tab'))return;if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var tabs=Array.prototype.slice.call(t.parentNode.querySelectorAll('.ddpl__tab'));var n=tabs.indexOf(t)+(e.key==='ArrowRight'?1:-1);n=(n+tabs.length)%tabs.length;tabs[n].focus();tabs[n].click();e.preventDefault();});})();";
 		return '<style>' . $css . '</style><script>' . $js . '</script>';
 	}
 
@@ -190,7 +190,7 @@ class DDL_Widget_Price_List extends DDL_Widget_Base {
 
 		echo self::assets(); // phpcs:ignore WordPress.Security.EscapeOutput
 		?>
-		<section class="ghpl<?php echo esc_attr( $pad ); ?>" style="<?php echo esc_attr( $fallback . $vars ); ?>">
+		<section class="ddpl<?php echo esc_attr( $pad ); ?>" style="<?php echo esc_attr( $fallback . $vars ); ?>">
 			<div class="ddpl__inner">
 				<?php if ( $s['badge'] || $s['heading'] || $s['intro'] ) : ?>
 				<div class="ddpl__head">

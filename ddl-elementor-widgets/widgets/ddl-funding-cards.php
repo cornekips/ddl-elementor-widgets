@@ -105,12 +105,12 @@ class DDL_Widget_Funding_Cards extends DDL_Widget_Base {
 		<div class="ddp-fund-grid">
 			<?php foreach ( $s['items'] as $item ) :
 				$hd_bg      = $item['header_bg'] ?: ( $s['header_bg'] ?: '#1C768C' );
-				$show_badge = ( $item['show_badge'] ?? 'yes' ) !== 'no' && ! empty( $item['badge_text'] );
-				$rows       = ( $item['show_checklist'] ?? 'yes' ) !== 'no' ? array_filter( array_map( 'trim', explode( "\n", $item['checklist'] ?? '' ) ) ) : [];
-				$show_desc  = ( $item['show_description'] ?? 'yes' ) !== 'no' && ! empty( $item['description'] );
-				$show_note  = ( $item['show_note'] ?? 'yes' ) !== 'no' && ! empty( $item['note'] );
-				$show_btn1  = ( $item['show_btn1'] ?? 'yes' ) !== 'no' && ! empty( $item['btn1_text'] );
-				$show_btn2  = ( $item['show_btn2'] ?? 'yes' ) !== 'no' && ! empty( $item['btn2_text'] );
+				$show_badge = 'yes' === ( $item['show_badge'] ?? 'yes' ) && ! empty( $item['badge_text'] );
+				$rows       = 'yes' === ( $item['show_checklist'] ?? 'yes' ) ? array_filter( array_map( 'trim', explode( "\n", $item['checklist'] ?? '' ) ) ) : [];
+				$show_desc  = 'yes' === ( $item['show_description'] ?? 'yes' ) && ! empty( $item['description'] );
+				$show_note  = 'yes' === ( $item['show_note'] ?? 'yes' ) && ! empty( $item['note'] );
+				$show_btn1  = 'yes' === ( $item['show_btn1'] ?? 'yes' ) && ! empty( $item['btn1_text'] );
+				$show_btn2  = 'yes' === ( $item['show_btn2'] ?? 'yes' ) && ! empty( $item['btn2_text'] );
 			?>
 				<div class="ddp-fund-card">
 					<div class="ddp-fund-hd" style="background:<?php echo esc_attr( $hd_bg ); ?>;">

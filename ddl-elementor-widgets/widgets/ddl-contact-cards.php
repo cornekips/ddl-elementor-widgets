@@ -114,7 +114,7 @@ class DDL_Widget_Contact_Cards extends DDL_Widget_Base {
 		<div id="<?php echo esc_attr( $uid ); ?>">
 			<div class="ddp-svc-card-grid">
 				<?php foreach ( $s['items'] as $item ) :
-					$show_btn = ( $item['show_button'] ?? 'yes' ) !== 'no' && ! empty( $item['btn_text'] );
+					$show_btn = 'yes' === ( $item['show_button'] ?? 'yes' ) && ! empty( $item['btn_text'] );
 				?>
 					<div class="ddp-svc-card">
 						<div class="ddp-svc-card-ic">
