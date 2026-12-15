@@ -22,7 +22,11 @@ final class DDL_FAQ_Renderer {
 
 	const DEFAULT_LAYOUT = 'mint-cards';
 
-	/** Section background each layout was designed on (brand colours only). */
+	/**
+	 * Section background each layout was designed on (brand colours only).
+	 * Not painted by the widget: with no background chosen the FAQ is transparent and takes the colour of the
+	 * section it sits in, so it never shows as a box. Kept as the suggested colour for the section around it.
+	 */
 	const LAYOUT_BG = [
 		'mint-cards'     => '#F7FBFD',
 		'clean-dividers' => '#FFFFFF',
@@ -58,9 +62,6 @@ final class DDL_FAQ_Renderer {
 			if ( ! empty( $col[ $k ] ) && preg_match( '/^#[0-9a-fA-F]{3,8}$|^rgba?\([\d\s.,%]+\)$/', $col[ $k ] ) ) {
 				$style .= $var . ':' . $col[ $k ] . ';';
 			}
-		}
-		if ( empty( $col['bg'] ) ) {
-			$style .= '--ddfaq-bg:' . self::LAYOUT_BG[ $layout ] . ';';
 		}
 		$classes = 'ddfaq ddfaq--' . $layout . ( ! empty( $a['embedded'] ) ? ' is-embedded' : '' );
 
@@ -194,7 +195,7 @@ final class DDL_FAQ_Renderer {
 	}
 
 	const CSS = <<<'CSS'
-.ddfaq{--ddfaq-h:#042F46;--ddfaq-q:#042F46;--ddfaq-a:#333333;--ddfaq-accent:#1C768C;background:var(--ddfaq-bg,#F7FBFD);font-family:%BF%;color:var(--ddfaq-a);padding:72px 24px;box-sizing:border-box}
+.ddfaq{--ddfaq-h:#042F46;--ddfaq-q:#042F46;--ddfaq-a:#333333;--ddfaq-accent:#1C768C;background:var(--ddfaq-bg,transparent);font-family:%BF%;color:var(--ddfaq-a);padding:72px 24px;box-sizing:border-box}
 .ddfaq *,.ddfaq *:before,.ddfaq *:after{box-sizing:border-box}
 .ddfaq.is-embedded{background:none;padding:0}
 .ddfaq__inner{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:36px}

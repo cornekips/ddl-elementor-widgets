@@ -79,7 +79,7 @@ class DDL_Widget_FAQ extends DDL_Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'style_sec', [ 'label' => 'Style', 'tab' => $CM::TAB_STYLE ] );
-			$this->add_control( 'bg_color',       [ 'label' => 'Section background (blank uses the layout colour)', 'type' => $CM::COLOR ] );
+			$this->add_control( 'bg_color',       [ 'label' => 'Section background (blank: none, so it takes the colour of the section it sits in)', 'type' => $CM::COLOR ] );
 			$this->add_control( 'heading_color',  [ 'label' => 'Heading colour',  'type' => $CM::COLOR ] );
 			$this->add_control( 'question_color', [ 'label' => 'Question colour', 'type' => $CM::COLOR ] );
 			$this->add_control( 'answer_color',   [ 'label' => 'Answer colour',   'type' => $CM::COLOR ] );
