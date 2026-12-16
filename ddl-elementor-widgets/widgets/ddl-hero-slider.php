@@ -404,6 +404,10 @@ class DDL_Widget_Hero_Slider extends DDL_Widget_Base {
 			<?php echo $tag_col ? 'color:'      . esc_attr( $tag_col ) . ' !important;' : ''; ?>
 		}
 		#<?php echo esc_attr( $uid ); ?> .ddp-hero-h1{color:<?php echo esc_attr( $h1_col ); ?>;}
+		/* The theme forces every h1 to 28.8px / 700 with !important. When the first
+		   slide heading is an h1, match it to the h2 slides so all slides look the same. */
+		#<?php echo esc_attr( $uid ); ?> h1.ddp-hero-h1{font-size:clamp(1.9rem,3.5vw,2.9rem) !important;line-height:1.15 !important;font-weight:600 !important;}
+		@media (max-width:767px){#<?php echo esc_attr( $uid ); ?> h1.ddp-hero-h1{font-size:1.9rem !important;}}
 		#<?php echo esc_attr( $uid ); ?> .ddp-hero-subtitle{color:<?php echo esc_attr( $sub_col ); ?>;}
 		#<?php echo esc_attr( $uid ); ?> .ddp-hero-body{color:<?php echo esc_attr( $bod_col ); ?>;}
 
