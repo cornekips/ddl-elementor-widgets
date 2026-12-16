@@ -169,6 +169,13 @@ class DDL_Widget_Hero_Slider extends DDL_Widget_Base {
 			'min'     => 200,
 		] );
 
+		$this->add_control( 'first_heading_h1', [
+			'label'       => 'First Slide Heading as H1',
+			'type'        => $CM::SWITCHER,
+			'default'     => '',
+			'description' => 'Turn on when this slider is the top of the page and the page has no other H1. Only the first slide becomes H1; the other slides stay H2.',
+		] );
+
 		$this->add_control( 'content_align', [
 			'label'   => 'Content Alignment',
 			'type'    => $CM::SELECT,
@@ -458,7 +465,8 @@ class DDL_Widget_Hero_Slider extends DDL_Widget_Base {
 								<span class="ddp-tag"><?php echo esc_html( $slide['tag_text'] ); ?></span>
 							<?php endif; ?>
 							<?php if ( ! empty( $slide['heading'] ) ) : ?>
-								<h2 class="ddp-hero-h1"><?php echo wp_kses_post( $slide['heading'] ); ?></h2>
+								<?php $h_tag = ( 0 === $i && 'yes' === ( $s['first_heading_h1'] ?? '' ) ) ? 'h1' : 'h2'; ?>
+								<<?php echo $h_tag; ?> class="ddp-hero-h1"><?php echo wp_kses_post( $slide['heading'] ); ?></<?php echo $h_tag; ?>>
 							<?php endif; ?>
 							<?php if ( ! empty( $slide['subtitle'] ) ) : ?>
 								<div class="ddp-hero-subtitle"><?php echo esc_html( $slide['subtitle'] ); ?></div>
